@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>แบบทดสอบนิสิต & อาจารย์</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            font-family: 'Tahoma', sans-serif;
+            background:
+                radial-gradient(circle at top left, #dbeafe 0%, transparent 32%),
+                radial-gradient(circle at bottom right, #ede9fe 0%, transparent 28%),
+                linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+            color: #111827;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 520px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 28px;
+            padding: 32px;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+        }
+
+
+        .welcome-step {
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 34px;
+            line-height: 1.35;
+            margin: 0 0 14px;
+            text-align: center;
+        }
+
+        .hero-subtext {
+            text-align: center;
+            color: #6b7280;
+            margin: 0 0 28px;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: #e0e7ff;
+            color: #4338ca;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        h2, h3 {
+            margin-top: 0;
+            text-align: center;
+            line-height: 1.45;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            font-size: 30px;
+        }
+
+        h3 {
+            margin-bottom: 22px;
+            color: #374151;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .subtext {
+            text-align: center;
+            color: #6b7280;
+            margin: 0 0 24px;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .options {
+            display: grid;
+            gap: 12px;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .primary-btn {
+            width: 100%;
+            padding: 14px 18px;
+            margin-top: 18px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            box-shadow: 0 10px 22px rgba(79, 70, 229, 0.22);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(79, 70, 229, 0.28);
+        }
+
+        .choice-btn {
+            width: 100%;
+            padding: 16px 18px;
+            text-align: left;
+            background: white;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 18px;
+            color: #1f2937;
+            font-size: 16px;
+            line-height: 1.5;
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .choice-btn:hover {
+            transform: translateY(-2px);
+            border-color: #60a5fa;
+            background: #f8fbff;
+            box-shadow: 0 12px 24px rgba(37, 99, 235, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px 14px;
+            border-radius: 14px;
+            border: 1.5px solid #d1d5db;
+            background: #fff;
+            font-size: 15px;
+            outline: none;
+        }
+
+        select:focus {
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.15);
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #f8fafc, #eef2ff);
+            border: 1px solid #e5e7eb;
+            border-radius: 22px;
+            padding: 18px;
+            margin: 18px 0;
+        }
+
+        .result-title {
+            color: #2563eb;
+            text-align: center;
+            font-size: 26px;
+            font-weight: 800;
+            margin: 4px 0 10px;
+        }
+
+        .stats {
+            text-align: center;
+            color: #4b5563;
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .divider {
+            margin: 22px 0;
+            border: 0;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        #ai-loading {
+            text-align: center;
+            color: #6b7280;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        #ai-recommendation {
+            display: block;
+            font-weight: 700;
+            color: #166534;
+            line-height: 1.75;
+            padding: 18px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 18px;
+            margin-top: 14px;
+            white-space: pre-wrap;
+        }
+
+        @media (max-width: 640px) {
+            body { padding: 14px; }
+            .card { padding: 22px; border-radius: 22px; }
+            h2 { font-size: 25px; }
+            h3 { font-size: 19px; }
+            .choice-btn { font-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card" id="quiz-container">
+        <div id="welcome-step" class="welcome-step">
+            <div class="badge">BU Quiz</div>
+            <h1 class="hero-title">แบบทดสอบพฤติกรรมบุคลากรใน BU</h1>
+            <p class="hero-subtext">เริ่มต้นแบบทดสอบเพื่อสำรวจแนวโน้มการใช้ชีวิต การทำงาน และพฤติกรรมในมหาวิทยาลัยของคุณ</p>
+            <button class="primary-btn" onclick="goToSetup()">เริ่มทำแบบทดสอบ</button>
+        </div>
+
+        <div id="setup-step" class="hidden">
+            <div class="badge">Personality Quiz</div>
+            <h2>ข้อมูลทั่วไป</h2>
+            <p class="subtext">ตอบข้อมูลเบื้องต้นก่อนเริ่ม แล้วระบบจะวิเคราะห์ผลพร้อมข้อความจาก AI ให้ท้ายแบบทดสอบ</p>
+
+            <div class="form-group">
+                <label for="gender">เพศ</label>
+                <select id="gender">
+                    <option value="ชาย">ชาย</option>
+                    <option value="หญิง">หญิง</option>
+                    <option value="อื่นๆ">อื่นๆ</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="age">ช่วงอายุ</label>
+                <select id="age">
+                    <option value="18-20">18-20</option>
+                    <option value="21-25">21-25</option>
+                    <option value="26-30">26-30</option>
+                    <option value="31+">31+</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="role">บทบาท</label>
+                <select id="role">
+                    <option value="นิสิต">นิสิต</option>
+                    <option value="อาจารย์">อาจารย์</option>
+                </select>
+            </div>
+
+            <button class="primary-btn" onclick="startQuiz()">เริ่มทำแบบทดสอบ</button>
+        </div>
+
+        <div id="question-step" class="hidden">
+            <div class="badge">Question</div>
+            <h3 id="question-text">คำถามจะขึ้นที่นี่</h3>
+            <div id="options-container" class="options"></div>
+        </div>
+
+        <div id="result-step" class="hidden">
+            <div class="badge">Result</div>
+            <h2>ผลลัพธ์ของคุณคือ...</h2>
+
+            <div class="result-box">
+                <div id="title-text" class="result-title"></div>
+                <p id="stats-text" class="stats" style="display:none;"></p>
+            </div>
+
+            <hr class="divider" />
+            <p id="ai-loading">AI กำลังวิเคราะห์ตัวตนของคุณ...</p>
+            <div id="ai-recommendation"></div>
+            <div id="accuracy-section" class="hidden">
+                <hr class="divider" />
+                <h3 style="font-size:18px;margin-bottom:8px;">ผลลัพธ์นี้ตรงกับตัวคุณแค่ไหน?</h3>
+                <p class="subtext" style="margin-bottom:14px;font-size:14px;">กรุณาประเมินความแม่นยำของผลที่ได้รับ</p>
+                <div class="options" style="gap:10px;">
+                    <button class="choice-btn" style="text-align:center;font-size:15px;" onclick="submitAccuracy(5)">⭐⭐⭐⭐⭐ ตรงมากที่สุด</button>
+                    <button class="choice-btn" style="text-align:center;font-size:15px;" onclick="submitAccuracy(4)">⭐⭐⭐⭐ ค่อนข้างตรง</button>
+                    <button class="choice-btn" style="text-align:center;font-size:15px;" onclick="submitAccuracy(3)">⭐⭐⭐ ตรงพอประมาณ</button>
+                    <button class="choice-btn" style="text-align:center;font-size:15px;" onclick="submitAccuracy(2)">⭐⭐ ค่อนข้างไม่ตรง</button>
+                    <button class="choice-btn" style="text-align:center;font-size:15px;" onclick="submitAccuracy(1)">⭐ ไม่ตรงเลย</button>
+                </div>
+                <p id="accuracy-status" style="text-align:center;color:#6b7280;font-size:14px;margin-top:10px;display:none;"></p>
+            </div>
+            <button class="primary-btn" onclick="location.reload()">ทำใหม่อีกครั้ง</button>
+        </div>
+    </div>
+
+    <script>
+            const studentQuestions = [
+        { q: "เมื่อได้รับมอบหมายงานกลุ่มที่ต้องรีบส่ง คุณมักทำอย่างไร", options: [
+            { text: "รับผิดชอบงานส่วนใหญ่เพื่อให้งานเสร็จตามกำหนด", health: -8, stress: 12, tag: "#รับผิดชอบสูง" },
+            { text: "พูดคุยกับเพื่อนแล้วแบ่งหน้าที่กับเพื่อนและติดตามความคืบหน้าเป็นระยะ", health: 5, stress: 4, tag: "#ทำงานเป็นระบบ" },
+            { text: "รอให้เพื่อนเริ่มก่อน แล้วจึงช่วยในส่วนที่เหลือ", health: 0, stress: 6, tag: "#ปรับตัวได้ดี" },
+            { text: "ช่างมัน นอนก่อน เดี๋ยวค่อยคิด", health: 8, stress: -6, tag: "#ปล่อยวาง" }
+        ]},
+        { q: "เมื่อมีเวลาว่างในวันหยุด คุณมักใช้เวลาอย่างไร", options: [
+            { text: "นอน", health: 10, stress: -8, tag: "#พักและฟื้นฟู" },
+            { text: "ทำงานหรือทบทวนบทเรียนที่ค้างไว้", health: -4, stress: 8, tag: "#มุ่งมั่นพัฒนา" },
+            { text: "เล่นเกมหรือดูหนัง", health: 0, stress: -4, tag: "#สมดุลชีวิต" },
+            { text: "ใช้เวลาอยู่กับครอบครัวหรือคนใกล้ชิด", health: 8, stress: -5, tag: "#สมดุลชีวิต" }
+        ]},
+        { q: "หากตื่นสายก่อนเข้าเรียน คุณจะจัดการอย่างไร", options: [
+            { text: "รีบไปเรียนให้ทันโดยยอมลดเวลาเตรียมตัว", health: -4, stress: 10, tag: "#รับผิดชอบสูง" },
+            { text: "แจ้งเพื่อนหรืออาจารย์ แล้วพยายามตามเนื้อหาให้ทัน", health: 2, stress: 6, tag: "#สื่อสารแก้ปัญหา" },
+            { text: "ช่างมัน เดี๋ยวเข้าคาบหน้าเอา", health: 0, stress: -2, tag: "#ปล่อยวาง" },
+            { text: "ทบทวนบทเรียนย้อนหลังแทนการเข้าเรียนในคาบนั้น", health: 2, stress: 2, tag: "#มุ่งมั่นพัฒนา" }
+        ]},
+        { q: "เมื่อผลคะแนนในรายวิชาไม่เป็นไปตามที่คาดหวัง คุณจะทำอย่างไร", options: [
+            { text: "ปรึกษาอาจารย์เพื่อขอคำแนะนำในการปรับปรุง", health: 2, stress: 6, tag: "#สื่อสารแก้ปัญหา" },
+            { text: "วางแผนอ่านหนังสือและพยายามทำคะแนนครั้งต่อไปให้ดีขึ้น", health: -2, stress: 10, tag: "#มุ่งมั่นพัฒนา" },
+            { text: "ถอน", health: 4, stress: 5, tag: "#ปล่อยวาง" },
+            { text: "ยอมรับผลลัพธ์และพยายามทำส่วนที่เหลือให้ดีที่สุด", health: 5, stress: 1, tag: "#ปรับตัวได้ดี" }
+        ]},
+        { q: "หากเพื่อนชวนทำกิจกรรมสังสรรค์ก่อนวันสอบ คุณจะตอบสนองอย่างไร", options: [
+            { text: "ไปดิวะ", health: -3, stress: 3, tag: "#สมดุลชีวิต" },
+            { text: "ปฏิเสธและใช้เวลาเตรียมตัวสอบ", health: 3, stress: 8, tag: "#รับผิดชอบสูง" },
+            { text: "เข้าร่วมเพียงช่วงสั้น ๆ แล้วกลับมาอ่านหนังสือ", health: 2, stress: 4, tag: "#ทำงานเป็นระบบ" },
+            { text: "พักผ่อนอยู่บ้านเพื่อเก็บพลังงานก่อนสอบ", health: 8, stress: -4, tag: "#พักและฟื้นฟู" }
+        ]},
+        { q: "เมื่ออยู่ในชั้นเรียนที่รู้สึกไม่ค่อยน่าสนใจ คุณมักทำอย่างไร", options: [
+            { text: "พยายามฟังประเด็นสำคัญเท่าที่ทำได้", health: 0, stress: 5, tag: "#รับผิดชอบสูง" },
+            { text: "หาวิธีทำให้ตนเองมีสมาธิ เช่น ตั้งคำถามหรือสรุปเนื้อหา", health: 2, stress: 4, tag: "#มุ่งมั่นพัฒนา" },
+            { text: "แอบหลับ", health: 2, stress: -2, tag: "#ปล่อยวาง" },
+            { text: "รอเช็กชื่อ แล้วหนีแม่ง", health: 0, stress: 2, tag: "#ปล่อยวาง" }
+        ]},
+        { q: "เมื่อพบว่าสมาชิกในกลุ่มมีส่วนร่วมน้อย คุณจะจัดการอย่างไร", options: [
+            { text: "พูดคุยกับสมาชิกคนนั้นเพื่อหาทางแก้ไขร่วมกัน", health: 3, stress: 6, tag: "#สื่อสารแก้ปัญหา" },
+            { text: "แบ่งงานใหม่ให้ชัดเจนและกำหนดเวลาเพิ่มเติม", health: 2, stress: 8, tag: "#ทำงานเป็นระบบ" },
+            { text: "รับผิดชอบส่วนที่เหลือเองเพื่อให้งานเสร็จ", health: -8, stress: 10, tag: "#รับผิดชอบสูง" },
+            { text: "แจ้งอาจารย์หรือผู้รับผิดชอบหากส่งผลต่องานกลุ่ม", health: 1, stress: 7, tag: "#สื่อสารแก้ปัญหา" }
+        ]},
+        { q: "เมื่อมีข้อจำกัดด้านค่าใช้จ่ายในชีวิตประจำวัน คุณจะทำอย่างไร", options: [
+            { text: "วางแผนใช้จ่ายอย่างประหยัดจนถึงรอบถัดไป", health: 2, stress: 5, tag: "#ทำงานเป็นระบบ" },
+            { text: "ขอความช่วยเหลือจากครอบครัวหรือคนใกล้ชิด", health: 4, stress: 3, tag: "#สื่อสารแก้ปัญหา" },
+            { text: "หางานเสริมหรือวิธีเพิ่มรายได้", health: -3, stress: 8, tag: "#รับผิดชอบสูง" },
+            { text: "ลดกิจกรรมที่ไม่จำเป็นชั่วคราว", health: 5, stress: -1, tag: "#ปรับตัวได้ดี" }
+        ]},
+        { q: "เมื่อต้องนำเสนองานต่อหน้าผู้อื่น คุณรู้สึกและเตรียมตัวอย่างไร", options: [
+            { text: "รู้สึกกังวลมาก แต่พยายามเตรียมตัวให้ดีที่สุด", health: -2, stress: 10, tag: "#มุ่งมั่นพัฒนา" },
+            { text: "เตรียมเนื้อหาและซ้อมพูดล่วงหน้า", health: 3, stress: 5, tag: "#ทำงานเป็นระบบ" },
+            { text: "ใช้สไลด์หรือบันทึกช่วยให้พูดได้ครบถ้วน", health: 2, stress: 4, tag: "#ปรับตัวได้ดี" },
+            { text: "พยายามทำบรรยากาศให้ผ่อนคลายระหว่างนำเสนอ", health: 4, stress: 3, tag: "#สื่อสารแก้ปัญหา" }
+        ]},
+        { q: "เมื่อคิดถึงเป้าหมายหลังเรียนจบ คุณให้ความสำคัญกับเรื่องใดมากที่สุด", options: [
+            { text: "การได้งานที่มั่นคงและมีรายได้เหมาะสม", health: -1, stress: 7, tag: "#รับผิดชอบสูง" },
+            { text: "การศึกษาต่อหรือพัฒนาความเชี่ยวชาญเพิ่มเติม", health: -2, stress: 8, tag: "#มุ่งมั่นพัฒนา" },
+            { text: "การพักและค้นหาความต้องการของตนเองก่อนตัดสินใจ", health: 8, stress: -5, tag: "#สมดุลชีวิต" },
+            { text: "การเริ่มทำธุรกิจหรือทำงานอิสระ", health: -2, stress: 9, tag: "#กล้าตัดสินใจ" }
+        ]}
+    ];
+
+                const teacherQuestions = [
+        { q: "เมื่อมีงานของนิสิตจำนวนมากต้องตรวจในช่วงเวลาเดียวกัน คุณจะจัดการอย่างไร", options: [
+            { text: "ตรวจต่อเนื่องจนเสร็จตามกำหนด แม้ต้องใช้เวลาส่วนตัว", health: -10, stress: 12, tag: "#รับผิดชอบสูง" },
+            { text: "ใช้เกณฑ์ประเมินที่ชัดเจนเพื่อช่วยให้ตรวจงานเป็นระบบ", health: 4, stress: 4, tag: "#ทำงานเป็นระบบ" },
+            { text: "ปรับกำหนดเวลาประกาศผลให้เหมาะสมกับภาระงาน", health: 6, stress: -2, tag: "#ปรับตัวได้ดี" },
+            { text: "ขอความช่วยเหลือจากผู้ช่วยสอนหรือทีมงาน", health: 5, stress: 1, tag: "#สื่อสารแก้ปัญหา" }
+        ]},
+        { q: "หากพบว่างานของนิสิตอาจใช้ AI ช่วยมากเกินไป คุณจะดำเนินการอย่างไร", options: [
+            { text: "เรียกพูดคุยเพื่อทำความเข้าใจและให้ปรับปรุงงาน", health: 2, stress: 7, tag: "#สื่อสารแก้ปัญหา" },
+            { text: "ใช้เกณฑ์ด้านจริยธรรมและหลักฐานประกอบการตัดสินใจ", health: 3, stress: 8, tag: "#รับผิดชอบสูง" },
+            { text: "สอนแนวทางการใช้ AI อย่างเหมาะสมในการเรียน", health: 2, stress: 5, tag: "#มุ่งมั่นพัฒนา" },
+            { text: "พิจารณาตามคุณภาพของเนื้อหาและข้อกำหนดรายวิชา", health: 3, stress: 4, tag: "#ทำงานเป็นระบบ" }
+        ]},
+        { q: "เมื่อนิสิตติดต่อเรื่องงาน นอกเวลาทำงาน คุณมักตอบสนองอย่างไร", options: [
+            { text: "ตอบทันที", health: -3, stress: 5, tag: "#รับผิดชอบสูง" },
+            { text: "อ่านข้อความไว้ก่อนและตอบกลับในเวลาที่เหมาะสม", health: 4, stress: 2, tag: "#ปรับตัวได้ดี" },
+            { text: "กำหนดช่วงเวลาตอบคำถามไว้อย่างชัดเจน", health: 6, stress: -1, tag: "#ทำงานเป็นระบบ" },
+            { text: "ตอบสั้น ๆ เพื่อช่วยให้นิสิตดำเนินงานต่อได้", health: 0, stress: 4, tag: "#สื่อสารแก้ปัญหา" }
+        ]},
+        { q: "เมื่อเข้าร่วมประชุมที่ใช้เวลานาน คุณมักจัดการตนเองอย่างไร", options: [
+            { text: "ตั้งใจฟังและจดบันทึกประเด็นสำคัญ", health: -1, stress: 5, tag: "#รับผิดชอบสูง" },
+            { text: "จัดลำดับงานอื่นที่สามารถทำควบคู่ได้อย่างเหมาะสม", health: 2, stress: 3, tag: "#ทำงานเป็นระบบ" },
+            { text: "เสนอความคิดเห็นเพื่อให้การประชุมมีข้อสรุปชัดเจน", health: 2, stress: 5, tag: "#สื่อสารแก้ปัญหา" },
+            { text: "นั่งนิ่งเหมือนตั้งใจฟัง แต่จริงๆนั่งเหม่อ", health: 3, stress: -3, tag: "#ปล่อยวาง" }
+        ]},
+        { q: "เมื่อนิสิตขอคะแนนเพิ่มด้วยเหตุผลส่วนตัว คุณจะพิจารณาอย่างไร", options: [
+            { text: "รับฟังเหตุผลและพิจารณาตามความเหมาะสม", health: 3, stress: 4, tag: "#สื่อสารแก้ปัญหา" },
+            { text: "ยึดตามเกณฑ์การประเมินที่ประกาศไว้", health: 4, stress: 5, tag: "#รับผิดชอบสูง" },
+            { text: "ให้โอกาสเพิ่มเติมภายใต้เงื่อนไขที่ชัดเจน เช่น ให้ไปทำงานเพิ่ม", health: 0, stress: 5, tag: "#ปรับตัวได้ดี" },
+            { text: "ตรวจสอบข้อมูลประกอบก่อนตัดสินใจเป็นรายบุคคล", health: 1, stress: 4, tag: "#ทำงานเป็นระบบ" }
+        ]},
+        { q: "เมื่อบรรยากาศในห้องเรียนเงียบและนิสิตไม่ค่อยมีส่วนร่วม คุณจะทำอย่างไร", options: [
+            { text: "ใช้คำถามกระตุ้นให้นิสิตแสดงความคิดเห็น", health: 1, stress: 5, tag: "#สื่อสารแก้ปัญหา" },
+            { text: "ปรับกิจกรรมให้ผ่อนคลายและเข้าถึงง่ายขึ้น", health: 3, stress: 3, tag: "#ปรับตัวได้ดี" },
+            { text: "สรุปเนื้อหาให้เข้าใจง่ายแล้วค่อยชวนพูดคุย", health: 2, stress: 4, tag: "#ทำงานเป็นระบบ" },
+            { text: "เปลี่ยนเป็นกิจกรรมกลุ่มย่อยเพื่อให้นิสิตกล้าแสดงออก", health: 3, stress: 4, tag: "#มุ่งมั่นพัฒนา" }
+        ]},
+        { q: "หากอุปกรณ์ในห้องเรียนมีปัญหาระหว่างสอน คุณจะจัดการอย่างไร", options: [
+            { text: "ปรับรูปแบบการสอนโดยใช้วิธีอื่นแทน", health: 1, stress: 6, tag: "#ปรับตัวได้ดี" },
+            { text: "ประสานงานเจ้าหน้าที่และจัดการเวลาในชั้นเรียนใหม่", health: 2, stress: 5, tag: "#สื่อสารแก้ปัญหา" },
+            { text: "ให้นิสิตทำกิจกรรมหรืออภิปรายระหว่างรอแก้ไข", health: 4, stress: 2, tag: "#ทำงานเป็นระบบ" },
+            { text: "ยิ้มไว้ก่อน แล้วภาวนา", health: 3, stress: 1, tag: "#ปล่อยวาง" }
+            
+        ]},
+        { q: "เมื่อมีภาระงานวิจัย งานสอน และงานบริหารพร้อมกัน คุณมักรับมืออย่างไร", options: [
+            { text: "จัดลำดับความสำคัญและทำงานตามกำหนดที่วางไว้", health: 2, stress: 7, tag: "#ทำงานเป็นระบบ" },
+            { text: "ทำงานต่อเนื่องจนดึกเพื่อให้งานทั้งหมดเดินหน้า", health: -10, stress: 14, tag: "#รับผิดชอบสูง" },
+            { text: "แบ่งเวลาและกำหนดขอบเขตการทำงานให้ชัดเจน", health: 6, stress: 2, tag: "#สมดุลชีวิต" },
+            { text: "ขอคำแนะนำหรือความร่วมมือจากเพื่อนร่วมงาน", health: 4, stress: 3, tag: "#สื่อสารแก้ปัญหา" }
+        ]},
+        { q: "เมื่อได้รับความคิดเห็นว่านิสิตเข้าใจเนื้อหาได้ยาก คุณจะตอบสนองอย่างไร", options: [
+            { text: "ปรับวิธีอธิบายหรือเพิ่มตัวอย่างในครั้งถัดไป", health: 3, stress: 4, tag: "#ปรับตัวได้ดี" },
+            { text: "ทบทวนโครงสร้างบทเรียนและระดับความยากของเนื้อหา", health: 2, stress: 5, tag: "#มุ่งมั่นพัฒนา" },
+            { text: "สอบถามนิสิตเพิ่มเติมว่าไม่เข้าใจส่วนใด", health: 1, stress: 5, tag: "#สื่อสารแก้ปัญหา" },
+            { text: "คงมาตรฐานเดิม แต่เพิ่มช่องทางช่วยเหลือนอกเวลา", health: 2, stress: 4, tag: "#รับผิดชอบสูง" }
+        ]},
+        { q: "สิ่งที่คุณให้ความสำคัญมากที่สุดในการทำงานด้านการศึกษา คืออะไร", options: [
+            { text: "การเห็นนิสิตเติบโตและประสบความสำเร็จ", health: 8, stress: -3, tag: "#มุ่งมั่นพัฒนา" },
+            { text: "การสร้างผลงานวิชาการหรือวิจัยที่มีคุณภาพ", health: 1, stress: 7, tag: "#รับผิดชอบสูง" },
+            { text: "การรักษาสมดุลระหว่างงานกับชีวิตส่วนตัว", health: 10, stress: -5, tag: "#สมดุลชีวิต" },
+            { text: "การได้รับการยอมรับและสร้างคุณค่าให้กับองค์กร", health: 2, stress: 5, tag: "#มุ่งมั่นพัฒนา" }
+        ]}
+    ];
+
+        let currentStep = 0;
+        let score = { health: 50, stress: 25, tags: [] };
+
+        const HEALTH_WEIGHT = 0.35;
+        const STRESS_WEIGHT = 0.25;
+
+        function clamp(value, min, max) 
+        {
+            return Math.max(min, Math.min(max, value));
+        }
+        let userRole = "";
+        let questions = [];
+        let lastRowId = null;
+
+        const webAppUrl = "https://script.google.com/macros/s/AKfycbxtXGWESjfLHweyEl-thOiuBYUHz1rHZ_G-4F_1_ZWPcCQh5AJyVxA20pJwhXCiRIJBXQ/exec";
+
+        function submitAccuracy(rating) {
+            document.querySelectorAll('#accuracy-section .choice-btn').forEach(btn => {
+                btn.disabled = true;
+                btn.style.opacity = '0.5';
+                btn.style.cursor = 'default';
+            });
+            const statusEl = document.getElementById('accuracy-status');
+            statusEl.style.display = 'block';
+            statusEl.innerText = 'กำลังบันทึก...';
+
+            const formData = new FormData();
+            formData.append('action', 'accuracy');
+            formData.append('rowId', lastRowId);
+            formData.append('accuracy', rating);
+
+            fetch(webAppUrl, { method: 'POST', body: formData })
+                .then(res => res.json())
+                .then(result => {
+                    statusEl.innerText = result.result === 'success' ? '✅ ขอบคุณสำหรับการประเมิน!' : '⚠️ บันทึกไม่สำเร็จ';
+                    if (result.result === 'success') statusEl.style.color = '#166534';
+                })
+                .catch(() => { statusEl.innerText = '⚠️ เชื่อมต่อไม่สำเร็จ'; });
+        }
+
+        function goToSetup() 
+        {
+            document.getElementById('welcome-step').classList.add('hidden');
+            document.getElementById('setup-step').classList.remove('hidden');
+            document.getElementById('question-step').classList.add('hidden');
+            document.getElementById('result-step').classList.add('hidden');
+        }
+
+        function startQuiz() 
+        {
+            currentStep = 0;
+            score = { health: 50, stress: 25, tags: [] };
+
+            userRole = document.getElementById('role').value;
+            questions = (userRole === 'นิสิต') ? studentQuestions : teacherQuestions;
+
+            document.getElementById('setup-step').classList.add('hidden');
+            document.getElementById('question-step').classList.remove('hidden');
+            document.getElementById('result-step').classList.add('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() 
+        {
+            const q = questions[currentStep];
+            document.getElementById('question-text').innerText = q.q;
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.innerText = opt.text;
+                btn.className = 'choice-btn';
+                btn.onclick = () => nextQuestion(opt);
+                container.appendChild(btn);
+            });
+        }
+
+        function nextQuestion(opt) 
+        {
+            score.health += Math.round(opt.health * HEALTH_WEIGHT);
+            score.stress += Math.round(opt.stress * STRESS_WEIGHT);
+
+            score.health = clamp(score.health, 0, 100);
+            score.stress = clamp(score.stress, 0, 100);
+
+            score.tags.push(opt.tag);
+
+            currentStep++;
+            if (currentStep < questions.length) {
+                showQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() 
+        {
+            document.getElementById('question-step').classList.add('hidden');
+            document.getElementById('result-step').classList.remove('hidden');
+            document.getElementById('ai-loading').style.display = 'block';
+            document.getElementById('ai-loading').innerText = 'AI กำลังวิเคราะห์ตัวตนของคุณ...';
+            document.getElementById('ai-recommendation').innerText = '';
+
+            score.health = Math.max(0, Math.min(100, score.health));
+            score.stress = Math.max(0, Math.min(100, score.stress));
+
+            let title = '';
+
+            if (score.stress > 60 && score.health < 20) {
+                title = (userRole === 'นิสิต')
+                    ? 'ผู้ประสบภัยทางการศึกษา'
+                    : 'ผู้ประสบภัยทางภาระงาน';
+            }
+            else if (score.stress > 50) {
+                title = (userRole === 'นิสิต')
+                    ? 'นิสิตโหมดเดอะแบก'
+                    : 'อาจารย์โหมดภาระงานหนัก';
+            }
+            else if (score.stress > 40) {
+                title = (userRole === 'นิสิต')
+                    ? 'นิสิตที่จริงจังกับทุกสถานการณ์'
+                    : 'อาจารย์ที่งานแน่นเกินพิกัด';
+            }
+            else if (score.health < 25) {
+                title = (userRole === 'นิสิต')
+                    ? 'นิสิตที่ร่างกายไม่ไหวแล้ว'
+                    : 'อาจารย์ที่ร่างกายไม่ไหวแล้ว';
+            }
+            else if (score.health < 45) {
+                title = (userRole === 'นิสิต')
+                    ? 'นิสิตผู้ต้องการการพักผ่อน'
+                    : 'อาจารย์ผู้ถวิลหาวันหยุด';
+            }
+            else if (score.stress < 15 && score.health > 75) {
+                title = (userRole === 'นิสิต')
+                    ? 'เทพเจ้าสายชิลล์ระดับตำนาน'
+                    : 'อาจารย์สายสโลว์ไลฟ์ระดับตำนาน';
+            }
+            else if (score.health > 65 && score.stress < 30) {
+                title = (userRole === 'นิสิต')
+                    ? 'เทพเจ้าสายชิลล์'
+                    : 'อาจารย์สายสโลว์ไลฟ์';
+            }
+            else if (score.health > 75) {
+                title = (userRole === 'นิสิต')
+                    ? 'นิสิตสายสุขภาพ'
+                    : 'อาจารย์สายสุขภาพ';
+            }
+            else {
+                title = (userRole === 'นิสิต')
+                    ? 'นิสิตผู้ใช้ชีวิตปกติ'
+                    : 'อาจารย์ผู้ใช้ชีวิตปกติ';
+            }
+
+document.getElementById('title-text').innerText = title;
+
+            document.getElementById('title-text').innerText = title;
+            document.getElementById('stats-text').innerText = `สุขภาพ: ${score.health} | ความเครียด: ${score.stress}`;
+
+            const tagCounts = {};
+            score.tags.forEach(t => tagCounts[t] = (tagCounts[t] || 0) + 1);
+            const topTag = Object.keys(tagCounts).reduce((a, b) => tagCounts[a] > tagCounts[b] ? a : b);
+
+            const formData = new FormData();
+            formData.append('gender', document.getElementById('gender').value);
+            formData.append('age', document.getElementById('age').value);
+            formData.append('role', userRole);
+            formData.append('health', score.health);
+            formData.append('stress', score.stress);
+            formData.append('title', title);
+            formData.append('topTag', topTag);
+            formData.append('allTags', JSON.stringify(score.tags));
+
+            fetch(webAppUrl, {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(result => {
+                if (result.result === 'success') 
+                {
+                    lastRowId = result.rowId || null;
+                    document.getElementById('ai-loading').style.display = 'none';
+                    document.getElementById('ai-recommendation').innerText = result.aiRecommendation || 'AI วิเคราะห์เสร็จแล้ว';
+                    document.getElementById('accuracy-section').classList.remove('hidden');
+                } else {
+                    document.getElementById('ai-loading').innerText = 'เกิดข้อผิดพลาด: ' + (result.message || 'ไม่ทราบสาเหตุ');
+                }
+            })
+            .catch(err => {
+                document.getElementById('ai-loading').innerText = 'เชื่อมต่อ server ไม่สำเร็จ (เช็ค URL หรือการ Deploy)';
+                console.error('Error:', err);
+            });
+        }
+    </script>
+</body>
+</html>
